@@ -8,6 +8,7 @@ jobs:
       - run: |
           unzip -o zyper-client-1.21.11.zip -d app
           sed -i "s#YOUR_NAME/zyper-client#$GITHUB_REPOSITORY#" app/src/main/java/zyper/Zyper.java
+          if [ -d mycapes ]; then cp mycapes/*.png app/src/main/resources/assets/zyper/textures/capes/; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
@@ -16,3 +17,4 @@ jobs:
         working-directory: app
       - uses: actions/upload-artifact@v4
         with: { name: zyper-client, path: app/build/libs/*.jar }
+        
