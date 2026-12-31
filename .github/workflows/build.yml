@@ -6,7 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o zyper-client-1.21.11.zip -d app
+          ls -l *.zip
+          unzip -o "$(ls *.zip | head -1)" -d app
           sed -i "s#YOUR_NAME/zyper-client#$GITHUB_REPOSITORY#" app/src/main/java/zyper/Zyper.java
           if [ -d mycapes ]; then cp mycapes/*.png app/src/main/resources/assets/zyper/textures/capes/; fi
       - uses: actions/setup-java@v4
